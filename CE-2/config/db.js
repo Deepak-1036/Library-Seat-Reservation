@@ -8,7 +8,7 @@ const connectDB = async () => {
         return conn;
     } catch (error) {
         console.error(`❌ MongoDB Connection Error: ${error.message}`);
-        console.warn("⚠️ TIP: Make sure your MongoDB service is running locally, or configure MONGODB_URI in backend/.env with your MongoDB Atlas connection string.");
+        console.warn("⚠️ TIP: Make sure your MongoDB service is running locally, or configure MONGODB_URI in CE-2/.env with your MongoDB Atlas connection string.");
         // We do not exit process so server can still serve static files and provide health status
     }
 };
