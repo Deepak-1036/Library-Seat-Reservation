@@ -132,30 +132,6 @@ npm run build
 
 ---
 
-## Deploying to Render
-
-### 1. Set Up MongoDB Atlas
-
-1. Create a free **M0** cluster on [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
-2. Under **Database Access**, create a database user with read/write permissions (e.g., `library_user` and a strong password).
-3. Under **Network Access**, add `0.0.0.0/0` ("Allow Access from Anywhere") so Render's dynamic IPs can connect.
-4. Click **Connect → Drivers** and copy the `mongodb+srv://` connection string, making sure the database name `/library_reservation` is included before `?`:
-   ```text
-   mongodb+srv://<db_user>:<db_password>@<cluster-url>/library_reservation?retryWrites=true&w=majority
-   ```
-
-### 2. Choose Blueprint (`render.yaml`) or Manual Deploy
-
-- **Option A — Render Blueprint (`render.yaml`):**
-  - Render detects `render.yaml` only at the **Git repository root**.
-  - `Final-Evaluation/render.yaml` uses `rootDir: server` and `rootDir: client`, which works directly if `Final-Evaluation/` is your Git repo root.
-  - If your Git repo root is the parent folder, copy or move `render.yaml` to that repo root and update `rootDir` to `Final-Evaluation/server` and `Final-Evaluation/client` (or the relative path from your repo root).
-  - In Render Dashboard: **New + → Blueprint**, connect your repository, and fill in the `sync: false` secrets.
-- **Option B — Manual Services:**
-  - **Backend Web Service (`library-api`):** Root Directory `server` (or `Final-Evaluation/server`), Build Command `npm install`, Start Command `npm start`, Health Check Path `/api/health`.
-  - **Frontend Static Site (`library-client`):** Root Directory `client` (or `Final-Evaluation/client`), Build Command `npm install && npm run build`, Publish Directory `dist`, and add a **Redirects/Rewrites** rule in the Render Dashboard: Source `/*` → Destination `/index.html` → Action `Rewrite`.
-  - *(Note: `client/public/_redirects` is included for other static hosts, but **Render ignores `_redirects`**; SPA routing on Render relies on the `routes` rewrite in `render.yaml` or the Dashboard **Redirects/Rewrites** setting.)*
-
 ### 3. Environment Variables
 
 #### Backend (`library-api`)
