@@ -3,6 +3,12 @@
 A full-stack web application built by our team for students, faculty, and library staff to browse library resources, book time slots without double-booking conflicts, join priority-weighted waiting lists with automatic promotion on cancellation, and manage user profiles, history, and notifications.
 
 ---
+## Deployed Link
+https://library-seat-reservation-nilak.vercel.app/
+
+## Backend Deployed Link
+https://library-seat-reservation-backend.onrender.com
+
 
 ## Key Features
 
